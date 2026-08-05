@@ -1,12 +1,8 @@
-set dotenv-load := true
+set dotenv-load
 set shell := ["bash", "-euo", "pipefail", "-c"]
-
-# Check for required tools
-_ := require("uv")
-
-[private]
-default:
-    @just --list
+set quiet
+set fallback
+set default-list
 
 # Install and update dependencies
 [group('development')]
