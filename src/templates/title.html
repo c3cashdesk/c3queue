@@ -1,0 +1,1 @@
+{% if current.running %}{% for entrance in current.entrances %}{{ "–" if entrance.duration is none else entrance.duration }}{% if not loop.last %} / {% endif %}{% endfor %} min · {% endif %}Waiting to check in at {{ event }}

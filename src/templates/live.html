@@ -1,0 +1,38 @@
+{% if current.running %}
+    <section class="live" aria-labelledby="live-h" data-title="{% include "title.html" %}">
+        <p class="kicker" id="live-h">
+            <span>Waiting time right now</span>
+            <span class="clock">Day {{ current.day }} · {{ current.now.strftime("%H:%M") }}</span>
+        </p>
+        <div class="cards">
+            {% for entrance in current.entrances %}
+                <article class="card {{ entrance.state }}{% if entrance.faster %} faster{% endif %}">
+                    <h2><small>Entrance</small> {{ entrance.name or "" }}</h2>
+                    {% if entrance.state == "none" %}
+                        <p class="num"><span class="n" aria-hidden="true">–</span></p>
+                        <p class="age">No data yet today</p>
+                    {% else %}
+                        <p class="num"><span class="n">{{ entrance.duration }}</span> <span class="u">min</span></p>
+                        <p class="age">
+                            {% if entrance.state == "stale" %}⚠{% endif %}
+                            {% if entrance.age >= 60 %}{{ entrance.age // 60 }} h{% endif %}
+                            {{ entrance.age % 60 }} min ago
+                            <span class="clock">({{ entrance.time.strftime("%H:%M") }})</span>
+                        </p>
+                        <p class="slot">
+                            {% if entrance.faster %}
+                                ⚠  shorter wait
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+        <p class="refresh">This page updates once a minute. <a href="#history">History</a></p>
+    </section>
+{% elif current.upcoming %}
+    <p class="offmsg" data-title="{% include "title.html" %}">
+        {{ event }} has not started yet.
+        <small>This page will show the current waiting time in the entrance queue on December 26 (Day 0) and December 27 (Day 1).</small>
+    </p>
+{% endif %}

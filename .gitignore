@@ -134,3 +134,4 @@ pyvenv.cfg
 pip-selfcheck.json
 
 uv.lock
+*.sqlite3

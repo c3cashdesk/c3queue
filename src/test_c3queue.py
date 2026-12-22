@@ -167,9 +167,9 @@ class C3QueueTest(unittest.IsolatedAsyncioTestCase):
         text = await self.text("/")
         self.assertIn("40C3 Mitte", text)
         self.assertIn("40C3 Ost", text)
-        self.assertNotIn("38C3", text.split('id="c3q"')[1])
+        self.assertNotIn("38C3", text.split('id="c3q"')[1].split('id="event-filter"')[0])
         text = await self.text("/?events=38C3&events=99C3")
-        self.assertIn("38C3", text.split('id="c3q"')[1])
+        self.assertIn("38C3", text.split('id="c3q"')[1].split('id="event-filter"')[0])
         self.assertNotIn("40C3 Mitte", text)
 
     def test_chart_curve_stays_between_neighbouring_measurements(self):

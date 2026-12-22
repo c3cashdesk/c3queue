@@ -3,46 +3,45 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#">
+        <meta name="theme-color" content="#031202">
         <meta name="robots" content="index,follow">
         <meta name="referrer" content="no-referrer-when-downgrade">
+        <noscript><meta http-equiv="refresh" content="60"></noscript>
         <link rel="stylesheet" href="/static/c3queue.css" type="text/css" />
-        <title>Waiting to check in at {{ event }}</title>
+        <title>{% include "title.html" %}</title>
     </head>
     <body>
         <header>
-            <img src="/static/img/titel0.svg">
+            <h1>{{ event }} queue information</h1>
         </header>
         <main>
-            {% if last_ping.event == event %}
-                <div id="explanation">
-                    <div class="inner">
-                        Last known waiting time: {{ last_ping.duration }} minutes on Day
-                        {{ last_ping.day - 26 }}, {% if last_ping.pong.hour is le
-                        9%}0{% endif %}{{ last_ping.pong.hour }}:{% if
-            last_ping.pong.minute is le 9%}0{% endif %}{{ last_ping.pong.minute }} ({{ last_ping.event }}).
-        </div>
-    </div>
-    {% endif %}
-    <form id="event-filter">
-        {% for event, color in events.items() %}
-            <input type="checkbox" name="events" id="event-{{ event }}" value="{{ event }}" {% if event in filtered_events %}checked{% endif %} />
-            <label for="event-{{ event }}" style="--color: {{ color }}">{{ event }}</label>
-        {% endfor %}
-    </form>
-    <div id="c3q">
-        {% for chart in charts %}
-            {% if loop.last %}<div class="hidden">{% endif %}
-            {{ chart|safe }}
-            {% if loop.last %}</div>{% endif %}
-        {% endfor %}
-    </div>
-    <div id="explanation">
-        <div class="inner">
-            You can download the <a href="/data">raw data</a> here.
-        </div>
-    </div>
-</main>
-<script src="/static/c3queue.js"></script>
-</body>
+            <div id="live">{% include "live.html" %}</div>
+            <p class="offline" hidden>⚠ Could not reach c3queue.de, timings might be old.</p>
+            <section class="history" id="history">
+                <h2>Waiting times at the entrance queue</h2>
+                {% for event, names in entrances.items() %}
+                    {% if names|length > 1 %}
+                        <p class="filter-note">{{ event }}: solid line = {{ names[0] }}, dashed line = {{ names[1] }}.</p>
+                    {% endif %}
+                {% endfor %}
+                <div id="c3q" class="charts">
+                    {% for chart in charts %}
+                        <figure{% if chart.today %} class="today"{% endif %}>
+                            {% if chart.today %}<figcaption>Today</figcaption>{% endif %}
+                            {{ chart.svg|safe }}
+                        </figure>
+                    {% endfor %}
+                    <div class="hidden">{{ ignored_chart|safe }}</div>
+                </div>
+                <form id="event-filter" aria-label="Events shown in the charts">
+                    {% for event, color in events.items() %}
+                        <input type="checkbox" name="events" id="event-{{ event }}" value="{{ event }}" {% if event in filtered_events %}checked{% endif %} />
+                        <label for="event-{{ event }}" style="--color: {{ color }}">{{ event }}</label>
+                    {% endfor %}
+                </form>
+                <p class="raw">You can download the <a href="/data">raw data</a> here.</p>
+            </section>
+        </main>
+        <script src="/static/c3queue.js"></script>
+    </body>
 </html>

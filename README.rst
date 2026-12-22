@@ -32,6 +32,15 @@ format::
 The timestamp format is only loosely defined. Everything that the ``dateutil``
 library can parse by default will be understood.
 
+If the event has several entrances, send the name of the entrance as an
+additional, optional ``location`` field::
+
+    ping=2026-12-27T10%3A30%3A25%2B00%3A00&pong=2026-12-27T10%3A33%3A02%2B00%3A00&location=Mitte
+
+We only show waiting times on Day 0 and Day 1.
+
+Run the tests with ``just test``.
+
 
 .. _postix: https://github.com/c3cashdesk/postix
 .. _just: https://github.com/casey/just
