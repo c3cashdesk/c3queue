@@ -16,6 +16,12 @@ install *args:
 run:
     uv run python -c "from aiohttp import web; from c3queue import main; web.run_app(main(), port=8001)"
 
+# Run the test suite
+[group('development')]
+[working-directory("src")]
+test *args:
+    uv run python -m unittest {{ args }}
+
 # Run the production server with gunicorn on unix socket
 [group('production')]
 [working-directory("src")]
