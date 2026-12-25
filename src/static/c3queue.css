@@ -88,7 +88,10 @@ main {
   overflow-wrap: anywhere;
 }
 .card h2 small {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: normal;
   text-transform: uppercase;

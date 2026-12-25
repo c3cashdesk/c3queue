@@ -20,6 +20,10 @@ LATEST = datetime.time(23, 59, 59)
 STALE_MINUTES = 60
 FASTER_MINUTES = 5
 ENTRANCES = ("Mitte", "Ost")
+ENTRANCE_MAPS = {
+    "Mitte": "https://www.openstreetmap.org/node/3993459264",
+    "Ost": "https://www.openstreetmap.org/node/3993459263",
+}
 CHART_DAYS = (26, 27)  # Not rendering junk data from later days
 tz = ZoneInfo("Europe/Berlin")
 EVENTS = {
@@ -165,6 +169,7 @@ def get_current(data, now):
     for name in names:
         entrance = {
             "name": name,
+            "map": ENTRANCE_MAPS.get(name),
             "duration": None,
             "time": None,
             "age": None,

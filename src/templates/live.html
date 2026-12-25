@@ -7,7 +7,13 @@
         <div class="cards">
             {% for entrance in current.entrances %}
                 <article class="card {{ entrance.state }}{% if entrance.faster %} faster{% endif %}">
-                    <h2><small>Entrance</small> {{ entrance.name or "" }}</h2>
+                    <h2>
+                        <small>
+                            <span>Entrance</span>
+                            {% if entrance.map %}<a href="{{ entrance.map }}" target="_blank" rel="noopener">Map</a>{% endif %}
+                        </small>
+                        {{ entrance.name or "" }}
+                    </h2>
                     {% if entrance.state == "none" %}
                         <p class="num"><span class="n" aria-hidden="true">–</span></p>
                         <p class="age">No data yet today</p>

@@ -88,7 +88,11 @@ class C3QueueTest(unittest.IsolatedAsyncioTestCase):
             [(e["name"], e["state"], e["duration"]) for e in current["entrances"]],
             [("Mitte", "none", None), ("Ost", "none", None)],
         )
-        self.assertIn('class="cards"', await self.text("/"))
+        text = await self.text("/")
+        self.assertIn('class="cards"', text)
+        for entrance in current["entrances"]:
+            self.assertIn("openstreetmap.org/node/", entrance["map"])
+            self.assertIn(f'href="{entrance["map"]}"', text)
 
     async def test_latest_measurement_per_entrance(self):
         await self.post(200, 30, location="Ost")
@@ -140,6 +144,9 @@ class C3QueueTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             [(e["name"], e["duration"]) for e in entrances],
             [("Mitte", None), ("Ost", None), (None, 3), ("<West>", 9)],
+        )
+        self.assertEqual(
+            [bool(e["map"]) for e in entrances], [True, True, False, False]
         )
         text = await self.text("/live")
         self.assertIn("&lt;West&gt;", text)
